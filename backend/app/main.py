@@ -14,6 +14,7 @@ from .context import Context
 from .paths import PathError
 from .routers import auth, discord_auth, game, ops, server
 from .services import metrics, scheduler
+from .version import __version__
 
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
        "connect-src 'self' ws: wss:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'")
@@ -55,7 +56,7 @@ def create_app() -> FastAPI:
             t.cancel()
         ctx.db.close()
 
-    app = FastAPI(title="Rising World Server Manager", lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
+    app = FastAPI(title="Rising World Server Manager", version=__version__, lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
     app.state.ctx = ctx
 
     @app.middleware("http")

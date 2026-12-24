@@ -11,6 +11,9 @@ INSTALL_DIR="${INSTALL_DIR:-/opt/rwpanel}"
 set -a; . "$INSTALL_DIR/.env"; set +a
 RW_USER="$(stat -c %U "$INSTALL_DIR/.env")"
 
+OLD_VER="$(grep -oP '__version__ = "\K[^"]+' "$INSTALL_DIR/backend/app/version.py" 2>/dev/null || echo unbekannt)"
+NEW_VER="$(grep -oP '__version__ = "\K[^"]+' "$SRC_DIR/backend/app/version.py" 2>/dev/null || echo unbekannt)"
+echo "Panel-Version: $OLD_VER → $NEW_VER"
 echo "Sichere Panel-Datenbank ..."
 STAMP="$(date +%Y%m%d-%H%M%S)"
 if [[ -f "$RWP_DATA_DIR/panel.db" ]]; then
@@ -40,4 +43,4 @@ fi
 systemctl daemon-reload
 systemctl restart rwpanel.service
 sleep 2
-systemctl is-active --quiet rwpanel.service && echo "✔ Panel aktualisiert und neu gestartet." || { echo "✖ Dienst startet nicht: journalctl -u rwpanel -n 50" >&2; exit 1; }
+systemctl is-active --quiet rwpanel.service && echo "✔ Panel aktualisiert und neu gestartet (Version $NEW_VER)." || { echo "✖ Dienst startet nicht: journalctl -u rwpanel -n 50" >&2; exit 1; }

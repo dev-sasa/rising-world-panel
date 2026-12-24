@@ -89,12 +89,13 @@ function MyAvatar({ me }: { me: Me }) {
   return <span className="flex h-7 w-7 items-center justify-center rounded-full bg-accent/20 text-xs font-bold uppercase text-accent">{me.username.slice(0, 1)}</span>;
 }
 
-function Credit({ className = "" }: { className?: string }) {
+function Credit({ className = "", version }: { className?: string; version?: string }) {
   return (
     <p className={cx("text-center text-xs", className)}>
       <a href="https://sasa-dev.de" target="_blank" rel="noopener noreferrer" className="text-neutral-500 hover:underline">
         Made by <span className="font-medium text-accent">Sasa</span>
       </a>
+      {version && <span className="text-neutral-500"> · v{version}</span>}
     </p>
   );
 }
@@ -268,7 +269,7 @@ export default function App() {
             ))}
           </div>
         ) : null}
-        <footer className="border-t border-neutral-200 px-4 py-3 dark:border-neutral-800"><Credit /></footer>
+        <footer className="border-t border-neutral-200 px-4 py-3 dark:border-neutral-800"><Credit version={me.version} /></footer>
       </div>
     </div>,
   );

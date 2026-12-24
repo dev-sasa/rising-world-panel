@@ -12,6 +12,7 @@ from ..context import Context
 from ..deps import COOKIE, CurrentUser, check_origin, current_user, get_ctx, log, require
 from ..security import new_totp_secret, totp_uri, verify_password, verify_totp
 from ..services import discord
+from ..version import __version__
 
 router = APIRouter(prefix="/api")
 
@@ -29,7 +30,7 @@ def login(body: LoginBody, request: Request, response: Response, ctx: Context = 
     response.set_cookie(COOKIE, token, httponly=True, samesite="strict", secure=ctx.env.cookie_secure,
                         max_age=ctx.env.session_hours * 3600, path="/")
     return {"username": user["username"], "role": user["role"], "csrf": csrf, "totp_enabled": bool(user["totp_enabled"]),
-            **_discord_profile(ctx, user["id"]),
+            **_discord_profile(ctx, user["id"]), "version": __version__,
             "discord_available": bool(ctx.env.discord_client_id and ctx.env.discord_client_secret)}
 
 
@@ -58,7 +59,7 @@ def my_avatar(user: CurrentUser = Depends(current_user), ctx: Context = Depends(
 @router.get("/auth/me")
 def me(user: CurrentUser = Depends(current_user), ctx: Context = Depends(get_ctx)):
     return {"username": user.username, "role": user.role, "csrf": user.csrf, "totp_enabled": user.totp_enabled,
-            **_discord_profile(ctx, user.id), "discord_available": bool(ctx.env.discord_client_id and ctx.env.discord_client_secret)}
+            **_discord_profile(ctx, user.id), "version": __version__, "discord_available": bool(ctx.env.discord_client_id and ctx.env.discord_client_secret)}
 
 
 class PasswordBody(BaseModel):

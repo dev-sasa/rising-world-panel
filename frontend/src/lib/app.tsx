@@ -10,6 +10,7 @@ export interface Me {
   discord_name?: string | null;
   avatar?: string | null;
   discord_available?: boolean;
+  version?: string;
 }
 
 interface Toast {

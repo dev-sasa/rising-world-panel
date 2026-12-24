@@ -15,6 +15,7 @@ import sys
 from .auth_service import create_user, set_password
 from .config import load_env
 from .context import Context
+from .version import __version__
 
 
 def _ask_password() -> str:
@@ -30,6 +31,7 @@ def _ask_password() -> str:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="rwpanel")
+    ap.add_argument("--version", action="version", version=f"rwpanel {__version__}")
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("create-owner")
     c.add_argument("--username", default=None)
