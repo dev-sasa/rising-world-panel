@@ -5,6 +5,8 @@
 *.pem
 *.key
 
+GITHUB.md
+
 # --- Panel runtime data (created when the panel runs) --------------------------
 /data/
 /backups/

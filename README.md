@@ -145,5 +145,3 @@ Troubleshooting: [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md).
 ## License
 
 [MIT](LICENSE) – © 2026 Sasa.
-#   r i s i n g - w o r l d - p a n e l  
- 
