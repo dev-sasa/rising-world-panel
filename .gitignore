@@ -48,3 +48,6 @@ npm-debug.log*
 Thumbs.db
 Desktop.ini
 .claude/
+
+# VS Code extension runtime data (contains local user paths)
+.github/modernize/
