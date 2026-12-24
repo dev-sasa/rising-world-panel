@@ -6,6 +6,8 @@ A self-hosted web panel for managing a **Rising World Dedicated Server** (Unity 
 Backend: Python/FastAPI · Frontend: React + TypeScript + Tailwind · Storage: SQLite · Console: tmux + WebSocket.
 No cloud services, no paid dependencies.
 
+![Dashboard of the Rising World Server Manager](docs/dashboard.png)
+
 ## Features
 
 | Area | What it does |

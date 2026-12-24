@@ -205,9 +205,9 @@ export function Meter({ label, value, detail }: { label: string; value: number |
   const color = v > 90 ? "bg-red-500" : v > 75 ? "bg-yellow-500" : "bg-accent";
   return (
     <div>
-      <div className="mb-1 flex justify-between text-sm">
-        <span>{label}</span>
-        <span className="text-neutral-500">{value === null || value === undefined ? "–" : `${v.toFixed(1)} %`} {detail}</span>
+      <div className="mb-1 flex justify-between gap-3 text-sm">
+        <span className="min-w-0 truncate" title={label}>{label}</span>
+        <span className="shrink-0 whitespace-nowrap text-neutral-500">{value === null || value === undefined ? "–" : `${v.toFixed(1)} %`} {detail}</span>
       </div>
       <div className="h-2 overflow-hidden rounded-full bg-neutral-200 dark:bg-neutral-800">
         <div className={cx("h-full transition-all", color)} style={{ width: `${Math.min(100, v)}%` }} />

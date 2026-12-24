@@ -6,6 +6,8 @@ Selbst gehostetes Webpanel zur Verwaltung eines **Rising World Dedicated Servers
 Backend: Python/FastAPI · Frontend: React + TypeScript + Tailwind · Datenhaltung: SQLite · Konsole: tmux + WebSocket.
 Keine Cloud-Dienste, keine kostenpflichtigen Abhängigkeiten.
 
+![Dashboard des Rising World Server Managers](docs/dashboard.png)
+
 ## Funktionsumfang
 
 | Bereich | Umfang |
