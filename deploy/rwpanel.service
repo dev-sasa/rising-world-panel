@@ -1,0 +1,29 @@
+[Unit]
+Description=Rising World Server Manager (Webpanel)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=@RW_USER@
+Group=@RW_GROUP@
+WorkingDirectory=@INSTALL_DIR@/backend
+EnvironmentFile=@INSTALL_DIR@/.env
+ExecStart=@INSTALL_DIR@/venv/bin/python -m app.cli run
+Restart=on-failure
+RestartSec=5
+# WICHTIG: Beim Neustart/Update des Panels dürfen der Gameserver und seine tmux-Sitzung weiterlaufen.
+# (Der Standard 'control-group' würde alle vom Panel gestarteten Prozesse mitbeenden.)
+KillMode=process
+UMask=0077
+# Härtung. PrivateTmp ist bewusst NICHT gesetzt: die tmux-Sitzung des Gameservers liegt in /tmp/tmux-<UID>.
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target
